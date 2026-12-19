@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Predictor App</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlByZWRpY3RvciBBcHAgbG9nbyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwRjdGODIiLz4KICA8cmVjdCB4PSIxNCIgeT0iMzYiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI0Q1RUVFRSIvPgogIDxyZWN0IHg9IjI4IiB5PSIyOCIgd2lkdGg9IjgiIGhlaWdodD0iMjIiIHJ4PSIyIiBmaWxsPSIjRDVFRUVFIi8+CiAgPHJlY3QgeD0iNDIiIHk9IjE4IiB3aWR0aD0iOCIgaGVpZ2h0PSIzMiIgcng9IjIiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMTQgMzAgTDI4IDIxIEw0MCAyNCBMNTIgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YyQjg0QiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjUyIiBjeT0iMTEiIHI9IjQiIGZpbGw9IiNGMkI4NEIiLz4KPC9zdmc+Cg==">
+  <style>
+:root{--bg:#E6EDF0;--sf:#fff;--ink:#10232F;--mut:#5B6E7A;--ac:#0F7F82;--acs:#D5EEEE;--wa:#B9770E;--bad:#B84A33;--ln:#D3DEE3;--r:14px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B171E;--sf:#14262F;--ink:#E6EEF1;--mut:#93A7B2;--ac:#3CC1C3;--acs:#16403F;--wa:#E3A63C;--bad:#E87F67;--ln:#25404C}}
+:root[data-theme="dark"]{--bg:#0B171E;--sf:#14262F;--ink:#E6EEF1;--mut:#93A7B2;--ac:#3CC1C3;--acs:#16403F;--wa:#E3A63C;--bad:#E87F67;--ln:#25404C}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;background:var(--bg)}
+header{padding:14px 18px 10px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:20px;margin:0;letter-spacing:-.3px}h1 span{color:var(--ac)}
+.sub{color:var(--mut);font-size:12px}
+.seg{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:6px 12px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--ac);color:#fff}
+main{flex:1;overflow-y:auto;padding:4px 18px 18px}
+h2{font-size:17px;margin:18px 0 8px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.5px}.kpi small{color:var(--mut)}
+.good{color:var(--ac)}.bad{color:var(--bad)}
+.bar{height:10px;background:var(--acs);border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.bar.w i{background:var(--wa)}.bar.d i{background:var(--bad)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:12px}
+label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit}
+.big{font-size:40px;font-weight:700;letter-spacing:-1px;margin:0}
+.tip{background:var(--acs);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--acs);color:var(--ac);margin:2px 4px 2px 0}
+.pill.w{background:#f6e7c8;color:#7a4e06}.pill.d{background:#f3d9d2;color:#8a3220}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.w{background:#4a3710;color:#f1c36d}:root:not([data-theme="light"]) .pill.d{background:#4d2419;color:#f3a493}}
+ul.f{padding-left:18px;margin:6px 0}ul.f li{margin:5px 0}
+.cand{cursor:pointer}.cand .row b{font-size:16px}
+.score{font-weight:700;font-size:22px;color:var(--ac)}
+.steps{display:flex;gap:4px;margin:8px 0}.steps i{flex:1;height:6px;border-radius:4px;background:var(--ln)}.steps i.d{background:var(--ac)}
+nav{display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 2px;font:inherit;font-size:12px;cursor:pointer}
+nav button.on{color:var(--ac);font-weight:700;box-shadow:inset 0 2px 0 var(--ac)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.inp{width:100%;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:inherit;margin-top:4px}
+.btn{width:100%;margin-top:14px;padding:11px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn.s{background:var(--acs);color:var(--ac);margin-top:8px}.btn.sm{width:auto;padding:6px 14px;margin-top:8px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.s),:root:not([data-theme="light"]) .seg button.on{color:#06292a}}
+:root[data-theme="dark"] .btn:not(.s),:root[data-theme="dark"] .seg button.on{color:#06292a}
+.hide{display:none}
+
+/* ---- logo, employees ---- */
+.brand{display:flex;align-items:center;gap:10px}.logo{border-radius:10px;flex:none}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acs);color:var(--ac);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.av.big{width:54px;height:54px;font-size:20px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.kv:last-child{border-bottom:0}.kv span{color:var(--mut);flex:none}.kv b{text-align:right;font-weight:600}
+.tl{border-left:3px solid var(--ac);padding:4px 0 4px 12px;margin:12px 0 0}
+
+</style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlByZWRpY3RvciBBcHAgbG9nbyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwRjdGODIiLz4KICA8cmVjdCB4PSIxNCIgeT0iMzYiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0IiByeD0iMiIgZmlsbD0iI0Q1RUVFRSIvPgogIDxyZWN0IHg9IjI4IiB5PSIyOCIgd2lkdGg9IjgiIGhlaWdodD0iMjIiIHJ4PSIyIiBmaWxsPSIjRDVFRUVFIi8+CiAgPHJlY3QgeD0iNDIiIHk9IjE4IiB3aWR0aD0iOCIgaGVpZ2h0PSIzMiIgcng9IjIiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMTQgMzAgTDI4IDIxIEw0MCAyNCBMNTIgMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YyQjg0QiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjUyIiBjeT0iMTEiIHI9IjQiIGZpbGw9IiNGMkI4NEIiLz4KPC9zdmc+Cg==" alt="Predictor App logo" class="logo" width="40" height="40">
+        <div>
+          <h1>Predictor <span>App</span></h1>
+          <div class="sub" id="who">Hiring efficiency for KTCC</div>
+        </div>
+      </div>
+    </header>
+    <main id="m"></main>
+    <nav id="nv"></nav>
+  </div>
+
+  <!-- Load order matters: data -> model -> views -> app -->
+  
+  
+  
+  
+<script>
+/* ===== data.js - state, constants and sample data (replace with API/database later) ===== */
+var tab=0,sel=-1,user=null,step=0,ph="",evalRole="",fRole="All";
+var S={rounds:3,gap:5,delay:3,notice:30,src:"portal",role:"Sales"};
+var TABS=["Overview","Predict","Employees","Benefits"];
+var funnel=[["Applied",120,100],["Screened",64,53],["Interviewed",31,26],["Offered",14,12],["Joined",10,8]];
+var factors=[["Interview rounds",34],["Response delay",27],["Salary gap vs market",22],["Notice period",11],["Source of hire",6]];
+var SRC={referral:-8,agency:-5,"walk-in":-3,portal:0};
+
+/* What each role needs. titles = words that mark RELEVANT past work. */
+var ROLE_REQ={
+ "Sales Executive":{minYears:2,edu:["b.com","bba","mba","b.sc","diploma","degree"],skills:["communication","negotiation","crm","lead generation","english","customer service"],titles:["sales","business development","telecaller","marketing"]},
+ "Accounts Assistant":{minYears:2,edu:["b.com","m.com","bba","mba","ca inter"],skills:["tally","gst","excel","accounting","invoicing","bank reconciliation"],titles:["account","billing","finance","bookkeep"]},
+ "Technician":{minYears:3,edu:["iti","diploma","b.e","b.tech"],skills:["electrical","plc","maintenance","troubleshooting","safety","repair"],titles:["technician","maintenance","electrician","service engineer"]},
+ "Admin":{minYears:2,edu:["b.com","b.a","bba","b.sc","diploma","degree"],skills:["ms office","excel","communication","data entry","record keeping","coordination"],titles:["admin","office","front desk","coordinator","receptionist"]}
+};
+/* Sample employees. exp dates are "YYYY-MM"; "present" = still working. */
+var EMP=[
+{id:"KT-1001",name:"Anjali Raman",gender:"Female",dob:"1996-04-12",phone:"9840011223",email:"anjali.r@example.com",address:"12, Gandhi Street, Guindy",city:"Chennai",marital:"Single",blood:"B+",emergency:"Raman K (Father) - 9840099881",type:"Full-time",dept:"Sales",desig:"Sales Executive",doj:"2023-06-01",salary:"₹24,000",manager:"Suresh Kumar",edu:"B.Com, University of Madras (2017)",certs:["Zoho CRM Fundamentals"],role:"Sales Executive",
+ skills:["communication","negotiation","crm","lead generation","english","customer service"],
+ exp:[{co:"Bright Mobiles",title:"Sales Associate",from:"2017-07",to:"2020-03",work:"Retail sales, customer service and upselling accessories"},{co:"InfraTech Services",title:"Business Development Executive",from:"2020-04",to:"2023-05",work:"Lead generation, CRM updates, negotiation with SME clients"},{co:"KTCC",title:"Sales Executive",from:"2023-06",to:"present",work:"Field sales and key accounts, referral programme"}]},
+{id:"KT-1002",name:"Rahul Mehta",gender:"Male",dob:"1999-09-03",phone:"9884455667",email:"rahul.m@example.com",address:"45, Anna Nagar West",city:"Chennai",marital:"Single",blood:"O+",emergency:"Meena Mehta (Mother) - 9884400112",type:"Full-time",dept:"Accounts",desig:"Accounts Assistant",doj:"2025-01-15",salary:"₹17,500",manager:"Lakshmi N",edu:"B.Com, Loyola College (2020)",certs:["Tally Prime with GST"],role:"Accounts Assistant",
+ skills:["tally","gst","excel","invoicing"],
+ exp:[{co:"Sri Traders",title:"Billing Clerk",from:"2021-02",to:"2022-12",work:"Invoicing, GST returns and Tally entry"},{co:"KTCC",title:"Accounts Assistant",from:"2025-01",to:"present",work:"Accounting, payables and excel reporting"}]},
+{id:"KT-1003",name:"Divya Subramani",gender:"Female",dob:"2002-11-21",phone:"9791122334",email:"divya.s@example.com",address:"8, Temple Road, Ambattur",city:"Chennai",marital:"Single",blood:"A+",emergency:"Subramani P (Father) - 9791100445",type:"Probation",dept:"Sales",desig:"Sales Trainee",doj:"2025-10-01",salary:"₹14,000",manager:"Suresh Kumar",edu:"BBA, Anna Adarsh College (2024)",certs:[],role:"Sales Executive",
+ skills:["communication","english"],
+ exp:[{co:"Campus Internship - Sun Foods",title:"Sales Intern",from:"2024-01",to:"2024-04",work:"Door-to-door sales survey"},{co:"KTCC",title:"Sales Trainee",from:"2025-10",to:"present",work:"Shadowing senior sales team"}]},
+{id:"KT-1004",name:"Karthik Venkat",gender:"Male",dob:"1991-02-17",phone:"9962233445",email:"karthik.v@example.com",address:"22, Industrial Estate Road, Oragadam",city:"Kancheepuram",marital:"Married",blood:"AB+",emergency:"Priya Karthik (Spouse) - 9962200556",type:"Full-time",dept:"Maintenance",desig:"Senior Technician",doj:"2019-08-05",salary:"₹26,000",manager:"Ravi Shankar",edu:"Diploma in Electrical Engineering, GPT Chennai (2011)",certs:["PLC Programming Level 1","Industrial Safety"],role:"Technician",
+ skills:["electrical","plc","maintenance","troubleshooting","safety","repair"],
+ exp:[{co:"Apex Motors",title:"Electrician",from:"2011-07",to:"2015-05",work:"Electrical repair and wiring"},{co:"Delta Controls",title:"Maintenance Technician",from:"2015-06",to:"2019-07",work:"PLC troubleshooting and preventive maintenance"},{co:"KTCC",title:"Senior Technician",from:"2019-08",to:"present",work:"Plant maintenance, safety audits, repair"}]},
+{id:"KT-1005",name:"Meera Nair",gender:"Female",dob:"1994-07-30",phone:"9710033221",email:"meera.n@example.com",address:"5, Lake View Apartments, T. Nagar",city:"Chennai",marital:"Married",blood:"O-",emergency:"Arun Nair (Spouse) - 9710044332",type:"Full-time",dept:"Operations",desig:"Office Administrator",doj:"2022-03-14",salary:"₹19,000",manager:"Lakshmi N",edu:"B.A. English, Stella Maris College (2015)",certs:["Advanced Excel"],role:"Admin",
+ skills:["ms office","excel","communication","data entry","coordination"],
+ exp:[{co:"City Hospital",title:"Front Desk Executive",from:"2015-08",to:"2019-06",work:"Reception, record keeping and coordination"},{co:"Wipro BPO",title:"Data Entry Operator",from:"2019-07",to:"2022-02",work:"Data entry and email support"},{co:"KTCC",title:"Office Administrator",from:"2022-03",to:"present",work:"Admin coordination, MS Office, vendor follow-up"}]},
+{id:"KT-1006",name:"Imran Sheikh",gender:"Male",dob:"1998-12-05",phone:"9003311442",email:"imran.s@example.com",address:"31, Mount Road, Chennai",city:"Chennai",marital:"Single",blood:"B-",emergency:"Fatima Sheikh (Mother) - 9003322110",type:"Contract",dept:"Sales",desig:"Telecaller",doj:"2024-05-20",salary:"₹15,500",manager:"Suresh Kumar",edu:"Higher Secondary (2016)",certs:[],role:"Accounts Assistant",
+ skills:["communication","excel"],
+ exp:[{co:"CallPoint BPO",title:"Telecaller",from:"2017-01",to:"2024-04",work:"Outbound calling and lead follow-up"},{co:"KTCC",title:"Telecaller",from:"2024-05",to:"present",work:"Telesales and appointment setting"}]}
+];
+
+/* ===== model.js - predictions, advice tips and employee qualification check ===== */
+function pred(c){var days=26+4.5*(c.rounds-2)+1.2*c.delay+0.35*c.gap+c.notice/12+SRC[c.src];days=Math.max(7,Math.round(days));
+var z=1.4-0.09*c.gap-0.14*c.delay-0.012*c.notice-0.22*(c.rounds-2)+(c.src=="referral"?0.7:0);var p=Math.round(100/(1+Math.exp(-z)));return{days:days,p:p}}
+function tips(){var t=[];if(S.rounds>2)t.push("Cutting interview rounds from "+S.rounds+" to 2 saves about "+Math.round(4.5*(S.rounds-2))+" days.");if(S.delay>2)t.push("Replying within 2 days instead of "+S.delay+" raises acceptance by about "+Math.round(pred(S).p-pred({rounds:S.rounds,gap:S.gap,delay:2,notice:S.notice,src:S.src}).p)*-1+" points.");if(S.gap>3)t.push("Closing the "+S.gap+"% salary gap is the fastest way to improve acceptance.");if(S.src!="referral")t.push("Referral hiring is about 8 days faster for similar roles.");return t.length?t.slice(0,3).join(" "):"This setup is already efficient. Keep replies fast and offers at market rate."}
+
+
+/* ---- Employee qualification analysis (uses experience, skills, education only) ---- */
+function ym(s){var d=new Date();if(s=="present")return d.getFullYear()*12+d.getMonth();var a=s.split("-");return+a[0]*12+(+a[1]-1)}
+function yrs(e){return Math.max(0,(ym(e.to)-ym(e.from))/12)}
+function fmt(n){return(Math.round(n*10)/10)+" yrs"}
+function ageOf(dob){var d=new Date(dob),n=new Date();var a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+function isRel(x,req){var t=(x.title+" "+x.work).toLowerCase();return req.titles.some(function(k){return t.indexOf(k)>-1})}
+function evaluate(emp,role){
+ var req=ROLE_REQ[role],t=(emp.skills.join(" ")+" "+emp.exp.map(function(x){return x.title+" "+x.work}).join(" ")).toLowerCase();
+ var have=req.skills.filter(function(k){return t.indexOf(k)>-1}),miss=req.skills.filter(function(k){return have.indexOf(k)<0});
+ var total=0,rel=0;emp.exp.forEach(function(x){var y=yrs(x);total+=y;if(isRel(x,req))rel+=y});
+ var edu=emp.edu.toLowerCase(),eduOk=req.edu.some(function(k){return edu.indexOf(k)>-1});
+ var score=Math.round(50*have.length/req.skills.length+30*Math.min(rel/req.minYears,1)+(eduOk?20:0));
+ var ok=score>=70&&rel>=req.minYears,why=[];
+ why.push(rel>=req.minYears?"Relevant experience "+fmt(rel)+" meets the "+req.minYears+"-year need":"Relevant experience "+fmt(rel)+" is below the "+req.minYears+"-year need");
+ why.push(have.length+" of "+req.skills.length+" required skills found");
+ why.push(eduOk?"Education fits the role":"Education does not match the role");
+ return{score:score,ok:ok,have:have,miss:miss,rel:rel,total:total,eduOk:eduOk,why:why,req:req}}
+
+/* ===== views.js - HTML for each screen ===== */
+function bar(v,c){return '<div class="bar '+(c||"")+'"><i style="width:'+v+'%"></i></div>'}
+function slider(id,l,min,max,v,u){return '<label>'+l+': <b id="v'+id+'">'+v+u+'</b><input type="range" id="s'+id+'" min="'+min+'" max="'+max+'" value="'+v+'"></label>'}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function pill(x){return '<span class="pill">'+x+'</span>'}
+
+function rOverview(){var h='<div class="kpis"><div class="card kpi"><small>Avg time-to-hire</small><b>34 days</b><small class="bad">8 days above target</small></div><div class="card kpi"><small>Offer acceptance</small><b>71%</b><small class="good">+4% this quarter</small></div><div class="card kpi"><small>Cost per hire</small><b>₹18,400</b><small>Referral hires: ₹6,200</small></div><div class="card kpi"><small>6-month retention</small><b>83%</b><small>Predicted next: 80%</small></div></div>';
+h+='<h2>Where candidates drop out</h2><div class="card">';
+funnel.forEach(function(f,i){var drop=i?Math.round(100-f[1]/funnel[i-1][1]*100):0;h+='<div class="row"><span>'+f[0]+'</span><span>'+f[1]+(i?' <span class="'+(drop>50?'bad':'')+'">(−'+drop+'%)</span>':'')+'</span></div>'+bar(f[2],drop>50?"d":"")});
+h+='<div class="tip">Biggest leak: Applied → Screened loses 47%. Screening takes 9 days on average. Shortlisting within 3 days would recover about 6 candidates a quarter.</div></div>';
+h+='<h2>What slows your hiring most</h2><div class="card">';
+factors.forEach(function(f){h+='<div class="row"><span>'+f[0]+'</span><b>'+f[1]+'%</b></div>'+bar(f[1]*2.6,f[1]>25?"w":"")});
+h+='<small class="sub">Factor importance from the random forest model, shown as share of explained variation. Sample data for demo.</small></div>';return h}
+function rPredict(){var p=pred(S);var h='<div class="card"><div class="sub">New vacancy settings</div>';
+h+='<label>Role<select id="sRole">'+["Sales","Accounts","Technician","Admin"].map(function(x){return '<option'+(x==S.role?' selected':'')+'>'+x+'</option>'}).join("")+'</select></label>';
+h+='<label>Hiring source<select id="sSrc">'+["portal","referral","walk-in","agency"].map(function(x){return '<option'+(x==S.src?' selected':'')+'>'+x+'</option>'}).join("")+'</select></label>';
+h+=slider("rounds","Interview rounds",1,6,S.rounds,"")+slider("gap","Offer below market",0,20,S.gap,"%")+slider("delay","Days to reply to candidates",0,10,S.delay," d")+slider("notice","Candidate notice period",0,90,S.notice," d")+'</div>';
+h+='<div class="card"><div class="row"><div><div class="sub">Predicted time-to-fill</div><p class="big" id="pd">'+p.days+' days</p></div><div><div class="sub">Offer acceptance</div><p class="big" id="pp">'+p.p+'%</p></div></div><div class="tip" id="pt"></div></div>';return h}
+
+
+function empList(){
+ var roles=["All"].concat(Object.keys(ROLE_REQ));
+ var h='<h2>Employees</h2><div class="card"><label style="margin-top:0">Check qualification for role<select id="fRole">'+roles.map(function(r){return'<option'+(r==fRole?' selected':'')+'>'+r+'</option>'}).join("")+'</select></label><div class="sub" style="margin-top:6px">"All" uses each employee’s own role. Tap an employee for full details.</div></div>';
+ EMP.forEach(function(e,i){var role=fRole=="All"?e.role:fRole,r=evaluate(e,role);
+  h+='<div class="card cand emp" data-i="'+i+'"><div class="row"><div class="who"><span class="av">'+e.name.split(" ").map(function(x){return x[0]}).join("")+'</span><div><b>'+esc(e.name)+'</b><div class="sub">'+esc(e.desig)+' · '+esc(e.dept)+'</div></div></div><span class="pill '+(r.ok?'':'d')+'">'+(r.ok?'Qualified':'Not qualified')+'</span></div>'+bar(r.score,r.ok?"":"d")+'<div class="row"><small>For: <b>'+role+'</b></small><small>Relevant exp: <b>'+fmt(r.rel)+'</b> · Score <b>'+r.score+'</b></small></div></div>'});
+ return h}
+function kv(a,b){return'<div class="kv"><span>'+a+'</span><b>'+esc(String(b))+'</b></div>'}
+function empDetail(){
+ var e=EMP[sel],role=evalRole||e.role,r=evaluate(e,role);
+ var h='<button class="btn s sm" id="back">← All employees</button>';
+ h+='<div class="card" style="margin-top:12px"><div class="who"><span class="av big">'+e.name.split(" ").map(function(x){return x[0]}).join("")+'</span><div><b style="font-size:18px">'+esc(e.name)+'</b><div class="sub">'+esc(e.desig)+' · '+e.id+'</div></div></div></div>';
+ h+='<div class="card"><b>Qualification check</b><label>Check against role<select id="eRole">'+Object.keys(ROLE_REQ).map(function(k){return'<option'+(k==role?' selected':'')+'>'+k+'</option>'}).join("")+'</select></label>';
+ h+='<p class="big '+(r.ok?'good':'bad')+'" style="margin-top:12px">'+(r.ok?'Qualified':'Not qualified')+'</p>'+bar(r.score,r.ok?"":"d")+'<div class="sub">Score '+r.score+'/100 for '+role+'</div><ul class="f">'+r.why.map(function(x){return'<li>'+x+'</li>'}).join("")+'</ul>';
+ h+='<b>Skills found</b><div>'+(r.have.length?r.have.map(pill).join(""):'<span class="sub">None</span>')+'</div><b>Skills missing</b><div>'+(r.miss.length?r.miss.map(function(x){return'<span class="pill w">'+x+'</span>'}).join(""):'<span class="sub">None. Full match.</span>')+'</div>';
+ h+='<div class="tip">'+(r.ok?'Meets the requirement based on work experience, skills and education.':'To qualify: '+(r.rel<r.req.minYears?'gain more relevant experience; ':'')+(r.miss.length?'train in '+r.miss.slice(0,3).join(", ")+'; ':'')+(r.eduOk?'':'update education proof.'))+' Gender, age and religion are not used in this check.</div></div>';
+ h+='<div class="card"><b>Personal details</b>'+kv("Full name",e.name)+kv("Gender",e.gender)+kv("Date of birth",e.dob+" (age "+ageOf(e.dob)+")")+kv("Marital status",e.marital)+kv("Blood group",e.blood)+kv("Phone","+91 "+e.phone)+kv("Email",e.email)+kv("Address",e.address+", "+e.city)+kv("Emergency contact",e.emergency)+'</div>';
+ h+='<div class="card"><b>Professional details</b>'+kv("Employee ID",e.id)+kv("Department",e.dept)+kv("Designation",e.desig)+kv("Employment type",e.type)+kv("Date of joining",e.doj)+kv("Reporting manager",e.manager)+kv("Salary (monthly)",e.salary)+kv("Education",e.edu)+kv("Certifications",e.certs.length?e.certs.join(", "):"None")+kv("Skills",e.skills.join(", "))+kv("Total experience",fmt(r.total))+'</div>';
+ h+='<div class="card"><b>Work experience</b><div class="sub">Marked ✓ if relevant to '+role+'. Relevant total: '+fmt(r.rel)+'</div>';
+ e.exp.slice().reverse().forEach(function(x){var rl=isRel(x,r.req);h+='<div class="tl"><div class="row"><b>'+esc(x.title)+'</b><span class="pill '+(rl?'':'w')+'">'+(rl?'✓ Relevant':'Other')+'</span></div><div class="sub">'+esc(x.co)+' · '+x.from+' to '+x.to+' · '+fmt(yrs(x))+'</div><div style="font-size:14px">'+esc(x.work)+'</div></div>'});
+ return h+'</div>'}
+function rEmployees(){return sel<0?empList():empDetail()}
+
+function rBenefits(){return '<h2>Benefits for SME recruiters</h2><div class="card"><ul class="f"><li><b>Know why hiring is slow.</b> A bottleneck map shows the exact stage where time and candidates are lost.</li><li><b>Plan before you post.</b> Predicts time-to-fill and offer acceptance for each vacancy.</li><li><b>Works with small data.</b> Built for 50–300 past hires, not thousands.</li><li><b>Plain-language advice.</b> Each prediction comes with a reason a business owner can act on.</li><li><b>Lower cost per hire.</b> Shows which sources (referral, portal, agency) give the best return.</li><li><b>Fewer offer rejections.</b> Flags salary gaps and long notice periods before you make the offer.</li><li><b>Fair screening.</b> Bias check warns if scores drift toward one group.</li><li><b>WhatsApp updates.</b> Interview reminders and candidate replies without extra software.</li><li><b>No HR analyst needed.</b> Models retrain on KTCC’s own records.</li></ul></div>'}
+
+function loginView(){var h='<div class="card" style="margin-top:20px"><h2 style="margin-top:0">Sign in as '+"recruiter"+'</h2>';
+if(step==0)h+='<div class="sub">Enter your mobile number. We will send a one-time code. </div><label>Mobile number<div class="row" style="gap:6px;margin-top:4px"><span class="pill" style="padding:9px 12px;font-size:14px;margin:0">+91</span><input class="inp" id="ph" inputmode="numeric" maxlength="10" placeholder="10-digit number" style="margin:0"></div></label><div id="er" class="bad sub"></div><button class="btn" id="go">Send code</button>';
+else h+='<div class="sub">Enter the 4-digit code sent to +91 '+ph+'. Demo mode: any 4 digits work. Real SMS needs a backend.</div><label>One-time code<input class="inp" id="otp" inputmode="numeric" maxlength="4" placeholder="4-digit code"></label><div id="er" class="bad sub"></div><button class="btn" id="vf">Verify and sign in</button><button class="btn s" id="chg">Change number</button>';
+return h+'<div class="sub" style="margin-top:12px">Your number is used only to sign in and to share hiring updates.</div></div>'}
+function bindLogin(){var g=document.getElementById("go"),v=document.getElementById("vf"),c=document.getElementById("chg");
+if(g)g.onclick=function(){var p=document.getElementById("ph").value.replace(/\D/g,"");if(!/^[6-9]\d{9}$/.test(p)){document.getElementById("er").textContent="Enter a 10-digit mobile number starting with 6, 7, 8 or 9.";return}ph=p;step=1;render()};
+if(v)v.onclick=function(){if(!/^\d{4}$/.test(document.getElementById("otp").value)){document.getElementById("er").textContent="Enter the 4-digit code.";return}user=ph;step=0;tab=0;render()};
+if(c)c.onclick=function(){step=0;render()}}
+
+/* ===== app.js - render loop, events and start-up ===== */
+function render(){
+ document.getElementById("who").innerHTML=user?"+91 "+user.slice(0,2)+"•••••"+user.slice(7)+' · <a href="#" id="so" style="color:var(--ac)">Sign out</a>':"Hiring efficiency for KTCC";
+ if(!user){document.getElementById("nv").innerHTML="";document.getElementById("m").innerHTML=loginView();bindLogin();return}
+ document.getElementById("nv").innerHTML=TABS.map(function(x,i){return'<button data-t="'+i+'" class="'+(i==tab?"on":"")+'">'+x+'</button>'}).join("");
+ document.getElementById("m").innerHTML=[rOverview,rPredict,rEmployees,rBenefits][tab]();bind()}
+function upd(){var p=pred(S);document.getElementById("pd").textContent=p.days+" days";document.getElementById("pp").textContent=p.p+"%";document.getElementById("pt").textContent=tips();
+ ["rounds","gap","delay","notice"].forEach(function(k){var u={rounds:"",gap:"%",delay:" d",notice:" d"}[k];document.getElementById("v"+k).textContent=S[k]+u})}
+function bind(){
+ if(tab==1){["rounds","gap","delay","notice"].forEach(function(k){document.getElementById("s"+k).oninput=function(e){S[k]=+e.target.value;upd()}});
+  document.getElementById("sSrc").onchange=function(e){S.src=e.target.value;upd()};document.getElementById("sRole").onchange=function(e){S.role=e.target.value};upd()}
+ if(tab==2){
+  var f=document.getElementById("fRole");if(f)f.onchange=function(e){fRole=e.target.value;render()};
+  document.querySelectorAll(".emp").forEach(function(c){c.onclick=function(){sel=+c.dataset.i;evalRole="";render();document.getElementById("m").scrollTop=0}});
+  var b=document.getElementById("back");if(b)b.onclick=function(){sel=-1;render()};
+  var r=document.getElementById("eRole");if(r)r.onchange=function(e){evalRole=e.target.value;render()}}}
+document.getElementById("nv").onclick=function(e){var b=e.target.closest("button");if(b){tab=+b.dataset.t;sel=-1;render()}};
+document.querySelector("header").onclick=function(e){if(e.target.id=="so"){e.preventDefault();user=null;step=0;render()}};
+render();
+
+</script>
+</body>
+</html>
